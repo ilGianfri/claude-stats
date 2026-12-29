@@ -17,7 +17,7 @@ public sealed class PricingProviderTests
     {
         ModelPrice? price = _provider.TryGet(modelId);
         Assert.NotNull(price);
-        Assert.Equal((decimal)expectedInputPerMTok, price!.InputPerMTok);
+        Assert.Equal(expectedInputPerMTok, (double)price!.InputPerMTok);
     }
 
     [Theory]

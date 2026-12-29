@@ -7,7 +7,7 @@ How to build, run, and validate the feature end-to-end. Details live in [plan.md
 an implementation guide.
 
 ## Prerequisites
-- Windows 10/11, .NET 10 SDK.
+- Windows 10/11, .NET 11 SDK.
 - Claude Code signed in on this machine, so `%USERPROFILE%\.claude\.credentials.json` exists and
   `~/.claude/projects/**/*.jsonl` transcripts are present.
 - To compare against ground truth, run `claude` and use `/usage`.

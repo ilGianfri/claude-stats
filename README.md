@@ -12,7 +12,7 @@ usage, when the limit resets, and a 30-day usage-statistics trend.
 ## Requirements
 
 - Windows 10/11
-- .NET 10 SDK (build) / .NET 10 Desktop Runtime (run)
+- .NET 11 SDK (build) / .NET 11 Desktop Runtime (run)
 - Claude Code signed in on this machine. The app runs its `/usage` command every 5 minutes, which does
   not consume the plan, and never reads or writes your credentials. The Claude desktop app has a
   sign-in of its own: if you only use that, run the sign-in command shown in **Settings…** once.
@@ -36,7 +36,7 @@ dotnet test ClaudeStats.slnx
 
 ## Architecture
 
-WPF (.NET 10) + CommunityToolkit.Mvvm, hosted on the .NET Generic Host with constructor DI. See
+WPF (.NET 11) + CommunityToolkit.Mvvm, hosted on the .NET Generic Host with constructor DI. See
 [specs/001-claude-usage-tray/](specs/001-claude-usage-tray/) for the full spec, plan, data model, and
 consumed-endpoint contracts. Note: the usage report of Claude Code is
 experimental and may change; the app isolates it behind `IUsageClient` and degrades gracefully when data

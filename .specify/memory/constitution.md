@@ -1,6 +1,9 @@
 <!--
 Sync Impact Report
 ==================
+Version change: 1.0.0 → 1.1.0 (2026-12-29)
+Rationale: target framework moved from .NET 10 to .NET 11; no principle changed.
+
 Version change: (unversioned template) → 1.0.0
 Bump rationale: Initial ratification. Template placeholders replaced with concrete
   principles for the ClaudeStats WPF / .NET 10 / CommunityToolkit.Mvvm desktop app.
@@ -102,7 +105,7 @@ The UI thread MUST remain responsive at all times:
 
 ## Technology & Platform Constraints
 
-- Target framework MUST be `net10.0-windows` (.NET 10); the project MUST build with `UseWPF=true`.
+- Target framework MUST be `net11.0-windows` (.NET 11); the project MUST build with `UseWPF=true`.
 - `Nullable` and `ImplicitUsings` MUST remain enabled; new code MUST be null-annotation clean and
   introduce no new nullable warnings.
 - C# code MUST use explicit types instead of `var`.
@@ -134,4 +137,4 @@ The UI thread MUST remain responsive at all times:
 - Compliance is reviewed at every code review and at each `/speckit-plan` Constitution Check;
   unjustified violations block merge.
 
-**Version**: 1.0.0 | **Ratified**: 2026-07-04 | **Last Amended**: 2026-07-04
+**Version**: 1.1.0 | **Ratified**: 2026-07-04 | **Last Amended**: 2026-12-29
