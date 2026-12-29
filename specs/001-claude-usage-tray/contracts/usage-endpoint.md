@@ -1,5 +1,7 @@
 # Contract (consumed): Anthropic OAuth Usage Endpoint
 
+> **Superseded** by [claude-usage-command.md](./claude-usage-command.md): the app no longer uses this.
+
 **Status**: Unofficial / undocumented. Fields verified from the shipped Claude Code binary. Parse
 defensively; isolate behind `IUsageClient`.
 

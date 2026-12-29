@@ -9,10 +9,10 @@ namespace ClaudeStats.Configuration;
 public sealed class AppSettings
 {
     /// <summary>
-    /// Poll interval in seconds. The effective interval is floored at 60s to respect the
-    /// usage endpoint's rate limit (see research.md); values below 60 are clamped.
+    /// Poll interval in seconds. The effective interval is floored at 300s, because each reading
+    /// starts Claude Code; lower values (such as the former default of 60) are clamped.
     /// </summary>
-    public int RefreshIntervalSeconds { get; set; } = 60;
+    public int RefreshIntervalSeconds { get; set; } = 300;
 
     /// <summary>Whether the app registers itself to launch at Windows logon.</summary>
     public bool LaunchAtStartup { get; set; }
@@ -20,7 +20,7 @@ public sealed class AppSettings
     /// <summary>Percent (0-100) of the most-constraining window at which the warning state begins.</summary>
     public double WarningThresholdPercent { get; set; } = 80;
 
-    /// <summary>Gets the effective refresh interval, floored at 60 seconds.</summary>
+    /// <summary>Gets the effective refresh interval, floored at 300 seconds.</summary>
     [JsonIgnore]
-    public TimeSpan RefreshInterval => TimeSpan.FromSeconds(Math.Max(60, RefreshIntervalSeconds));
+    public TimeSpan RefreshInterval => TimeSpan.FromSeconds(Math.Max(300, RefreshIntervalSeconds));
 }

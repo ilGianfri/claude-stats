@@ -1,5 +1,7 @@
 # Contract (consumed): Credentials File
 
+> **Superseded** by [claude-usage-command.md](./claude-usage-command.md): the app no longer uses this.
+
 **Path**: `%USERPROFILE%\.claude\.credentials.json` (verified present on the target machine).
 **Access**: read with `FileShare.ReadWrite`; write only on token refresh (see
 [oauth-token-refresh.md](./oauth-token-refresh.md)). Behind `ICredentialStore`.

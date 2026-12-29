@@ -69,8 +69,8 @@ public partial class App : Application
     /// <param name="services">The service collection to populate.</param>
     private static void ConfigureServices(IServiceCollection services)
     {
-        // Diagnostics: append warnings+ (and our request-rejection details) to a daily file under
-        // %LOCALAPPDATA%\ClaudeStats\logs so 429s can be collected from users in the field.
+        // Diagnostics: append to a daily file under %LOCALAPPDATA%\ClaudeStats\logs so that
+        // failures can be collected from users in the field.
         services.AddSingleton<ILoggerProvider>(_ => new FileLoggerProvider(LogLevel.Information));
 
         // A crashing background service (e.g. the update check timing out) must never stop the
@@ -87,10 +87,8 @@ public partial class App : Application
         services.AddSingleton<IShellService, ShellService>();
 
         // User Story 1 — current usage & reset
-        services.AddSingleton<ICredentialStore, CredentialStore>();
-
-        services.AddHttpClient<IOAuthTokenService, OAuthTokenService>(ConfigureOAuthClient);
-        services.AddHttpClient<IUsageClient, UsageClient>(ConfigureUsageClient);
+        services.AddSingleton<IClaudeCli, ClaudeCli>();
+        services.AddSingleton<IUsageClient, UsageClient>();
 
         services.AddSingleton<PollingService>();
         services.AddSingleton<IUsagePoller>(sp => sp.GetRequiredService<PollingService>());
@@ -110,29 +108,6 @@ public partial class App : Application
         // Update check
         services.AddHttpClient<IUpdateChecker, GitHubUpdateChecker>(ConfigureGitHubClient);
         services.AddHostedService<UpdateCheckHostedService>();
-    }
-
-    /// <summary>Configures the typed HTTP client for the usage endpoint.</summary>
-    /// <param name="client">The client to configure.</param>
-    private static void ConfigureUsageClient(HttpClient client)
-    {
-        client.BaseAddress = new Uri(ClaudeApi.ApiBaseUrl);
-        client.Timeout = TimeSpan.FromSeconds(10);
-        client.DefaultRequestHeaders.UserAgent.ParseAdd(ClaudeApi.UserAgent);
-        client.DefaultRequestHeaders.Add("anthropic-beta", ClaudeApi.AnthropicBeta);
-        client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-    }
-
-    /// <summary>Configures the typed HTTP client for the OAuth token endpoint.</summary>
-    /// <param name="client">The client to configure.</param>
-    private static void ConfigureOAuthClient(HttpClient client)
-    {
-        // Mirrors Claude Code's own refresh client (plain axios: no claude-code UA, no anthropic-beta).
-        // The token endpoint answers 429 to the usage-style headers, whatever the request rate.
-        client.BaseAddress = new Uri(ClaudeApi.PlatformBaseUrl);
-        client.Timeout = TimeSpan.FromSeconds(30);
-        client.DefaultRequestHeaders.UserAgent.ParseAdd(ClaudeApi.TokenUserAgent);
-        client.DefaultRequestHeaders.Accept.ParseAdd("application/json, text/plain, */*");
     }
 
     /// <summary>Configures the typed HTTP client for the GitHub Releases API.</summary>

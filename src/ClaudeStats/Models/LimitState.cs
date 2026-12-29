@@ -14,7 +14,7 @@ public enum LimitState
     /// <summary>Fully consumed (100%).</summary>
     Reached,
 
-    /// <summary>No usable reading available (no credentials / endpoint unreachable).</summary>
+    /// <summary>No usable reading available (Claude Code missing or not signed in).</summary>
     Unavailable,
 
     /// <summary>Last reading is older than the staleness threshold.</summary>

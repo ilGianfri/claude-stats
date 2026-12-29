@@ -1,10 +1,9 @@
 namespace ClaudeStats.Services;
 
 /// <summary>
-/// Computes the delay before the next usage poll. While transient failures (e.g. HTTP 429) persist
+/// Computes the delay before the next usage poll. While transient failures persist
 /// it grows the delay exponentially from the base interval up to a ceiling; a successful poll resets
-/// it back to the base interval. A server-supplied <c>Retry-After</c> hint takes precedence when it
-/// asks for a longer wait than the computed back-off.
+/// it back to the base interval.
 /// </summary>
 public sealed class BackoffPolicy
 {
@@ -28,9 +27,8 @@ public sealed class BackoffPolicy
     public void Reset() => _consecutiveFailures = 0;
 
     /// <summary>Records a transient failure and returns how long to wait before the next attempt.</summary>
-    /// <param name="retryAfter">Optional server-provided wait hint (e.g. from a Retry-After header).</param>
-    /// <returns>Exponential back-off clamped to [base, max], overridden upward by <paramref name="retryAfter"/> when it is longer.</returns>
-    public TimeSpan NextDelay(TimeSpan? retryAfter = null)
+    /// <returns>Exponential back-off clamped to [base, max].</returns>
+    public TimeSpan NextDelay()
     {
         _consecutiveFailures++;
 
@@ -38,17 +36,6 @@ public sealed class BackoffPolicy
         int exponent = Math.Min(_consecutiveFailures - 1, 16);
         TimeSpan delay = _baseInterval * Math.Pow(2, exponent);
 
-        if (delay > _maxInterval)
-        {
-            delay = _maxInterval;
-        }
-
-        // Honor an explicit server hint when it wants us to wait longer than our own back-off.
-        if (retryAfter is { } hint && hint > delay)
-        {
-            delay = hint;
-        }
-
-        return delay < _baseInterval ? _baseInterval : delay;
+        return delay > _maxInterval ? _maxInterval : delay;
     }
 }

@@ -1,5 +1,7 @@
 # Contract (consumed): OAuth Token Refresh
 
+> **Superseded** by [claude-usage-command.md](./claude-usage-command.md): the app no longer uses this.
+
 **Status**: Unofficial / undocumented (constants read from the shipped Claude Code binary). Behind
 `IOAuthTokenService`. Invoked only when the access token is expired or a `401` occurs.
 

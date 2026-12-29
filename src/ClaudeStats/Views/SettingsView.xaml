@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d"
         Title="ClaudeStats — Settings"
-        Height="200" Width="380"
+        SizeToContent="Height" Width="420"
         WindowStartupLocation="CenterScreen"
         ResizeMode="CanMinimize"
         Background="#FF1B1D22">
@@ -14,7 +14,13 @@
         <CheckBox Content="Launch ClaudeStats at Windows startup"
                   IsChecked="{Binding LaunchAtStartup}"
                   Foreground="White" Margin="0,18,0,0" />
-        <TextBlock Text="Usage refreshes automatically about once a minute."
+        <TextBlock Text="Usage refreshes automatically every 5 minutes, through the /usage command of Claude Code. It uses its own sign-in, which ClaudeStats never sees, and does not consume your plan."
                    Foreground="#80FFFFFF" FontSize="11" Margin="0,18,0,0" TextWrapping="Wrap" />
+        <TextBlock Text="If Claude Code is not signed in, run this command in PowerShell. The Claude desktop app has a sign-in of its own, so you may need this even if you use Claude Code there."
+                   Foreground="#80FFFFFF" FontSize="11" Margin="0,14,0,6" TextWrapping="Wrap" />
+        <TextBox Text="{Binding SignInCommand, Mode=OneTime, TargetNullValue='Claude Code was not found on this PC.'}"
+                 IsReadOnly="True" TextWrapping="Wrap" FontFamily="Consolas" FontSize="11"
+                 Foreground="White" Background="#22FFFFFF" BorderThickness="0" Padding="6"
+                 AutomationProperties.Name="Command to sign in to Claude Code" />
     </StackPanel>
 </Window>

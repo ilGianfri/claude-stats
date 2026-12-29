@@ -45,37 +45,4 @@ public sealed class BackoffPolicyTests
 
         Assert.Equal(Base, policy.NextDelay());
     }
-
-    [Fact]
-    public void NextDelay_HonorsLongerRetryAfterHint()
-    {
-        BackoffPolicy policy = new(Base, Max);
-
-        TimeSpan delay = policy.NextDelay(TimeSpan.FromMinutes(30));
-
-        Assert.Equal(TimeSpan.FromMinutes(30), delay);
-    }
-
-    [Fact]
-    public void NextDelay_IgnoresShorterRetryAfterHint()
-    {
-        BackoffPolicy policy = new(Base, Max);
-        policy.NextDelay(); // 60s
-        policy.NextDelay(); // 120s
-
-        // Computed back-off is now 240s; a shorter hint must not pull it down.
-        TimeSpan delay = policy.NextDelay(TimeSpan.FromSeconds(10));
-
-        Assert.Equal(TimeSpan.FromSeconds(240), delay);
-    }
-
-    [Fact]
-    public void NextDelay_NeverBelowBase()
-    {
-        BackoffPolicy policy = new(Base, Max);
-
-        TimeSpan delay = policy.NextDelay(TimeSpan.FromSeconds(1));
-
-        Assert.Equal(Base, delay);
-    }
 }

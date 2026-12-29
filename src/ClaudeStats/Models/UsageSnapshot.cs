@@ -1,15 +1,5 @@
 namespace ClaudeStats.Models;
 
-/// <summary>Where a <see cref="UsageSnapshot"/> was read from.</summary>
-public enum UsageSource
-{
-    /// <summary>The authenticated usage endpoint (primary).</summary>
-    Endpoint,
-
-    /// <summary>Rate-limit response headers (fallback / cross-check).</summary>
-    Headers,
-}
-
 /// <summary>
 /// A complete point-in-time reading of all rate-limit windows.
 /// </summary>
@@ -20,9 +10,6 @@ public sealed record UsageSnapshot
 
     /// <summary>When this reading was captured.</summary>
     public required DateTimeOffset CapturedAt { get; init; }
-
-    /// <summary>Provenance of this reading.</summary>
-    public UsageSource Source { get; init; } = UsageSource.Endpoint;
 
     /// <summary>The window closest to its limit (highest percent), or null if there are none.</summary>
     public LimitWindow? MostConstraining =>

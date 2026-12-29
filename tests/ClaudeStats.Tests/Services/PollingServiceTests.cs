@@ -49,10 +49,10 @@ public sealed class PollingServiceTests
     }
 
     [Fact]
-    public async Task RefreshNowAsync_BroadcastsStaleWithRetryHint_On429()
+    public async Task RefreshNowAsync_BroadcastsStaleWithRetryHint_OnTransientFailure()
     {
         _client.GetUsageAsync(Arg.Any<CancellationToken>())
-            .ThrowsAsync(new UsageUnavailableException("Rate limited by Claude.", isTransient: true));
+            .ThrowsAsync(new UsageUnavailableException("Timed out waiting for Claude Code.", isTransient: true));
         UsageErrorMessage? received = null;
         _messenger.Register<UsageErrorMessage>(this, (_, m) => received = m);
 
@@ -60,7 +60,7 @@ public sealed class PollingServiceTests
 
         Assert.NotNull(received);
         Assert.Equal(LimitState.Stale, received!.State);
-        Assert.Contains("Rate limited by Claude.", received.Reason);
+        Assert.Contains("Timed out waiting for Claude Code.", received.Reason);
         Assert.Contains("Retrying in", received.Reason);
     }
 

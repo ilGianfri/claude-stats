@@ -13,10 +13,10 @@ usage, when the limit resets, and a 30-day usage-statistics trend.
 
 - Windows 10/11
 - .NET 10 SDK (build) / .NET 10 Desktop Runtime (run)
-- Claude Code signed in on this machine (the app reuses the local OAuth token in
-  `%USERPROFILE%\.claude\.credentials.json`; it never asks for or stores API keys, and only writes
-  the credentials file to refresh an expired token). Historical statistics come from
-  `%USERPROFILE%\.claude\projects\**\*.jsonl`.
+- Claude Code signed in on this machine. The app runs its `/usage` command every 5 minutes, which does
+  not consume the plan, and never reads or writes your credentials. The Claude desktop app has a
+  sign-in of its own: if you only use that, run the sign-in command shown in **Settings…** once.
+  Historical statistics come from `%USERPROFILE%\.claude\projects\**\*.jsonl`.
 
 ## Build & run
 
@@ -38,5 +38,6 @@ dotnet test ClaudeStats.slnx
 
 WPF (.NET 10) + CommunityToolkit.Mvvm, hosted on the .NET Generic Host with constructor DI. See
 [specs/001-claude-usage-tray/](specs/001-claude-usage-tray/) for the full spec, plan, data model, and
-consumed-endpoint contracts. Note: the Claude usage endpoint is unofficial and may change; the app
-isolates it behind `IUsageClient` and degrades gracefully when data is unavailable.
+consumed-endpoint contracts. Note: the usage report of Claude Code is
+experimental and may change; the app isolates it behind `IUsageClient` and degrades gracefully when data
+is unavailable.

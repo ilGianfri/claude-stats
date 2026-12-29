@@ -8,7 +8,7 @@ using Microsoft.Extensions.Logging;
 namespace ClaudeStats.Services;
 
 /// <summary>
-/// Background service that polls the usage endpoint on a fixed interval and broadcasts results,
+/// Background service that reads the usage on a fixed interval and broadcasts results,
 /// marshaling all UI-facing updates onto the UI thread. Also serves on-demand refreshes.
 /// </summary>
 public sealed class PollingService : BackgroundService, IUsagePoller
@@ -85,7 +85,7 @@ public sealed class PollingService : BackgroundService, IUsagePoller
         }
         catch (UsageUnavailableException ex)
         {
-            TimeSpan delay = _backoff.NextDelay(ex.RetryAfter);
+            TimeSpan delay = _backoff.NextDelay();
             string reason = $"{ex.Reason} Retrying in {FormatDelay(delay)}.";
             await _ui.InvokeAsync(() => _messenger.Send(new UsageErrorMessage(LimitState.Stale, reason)));
             return delay;
